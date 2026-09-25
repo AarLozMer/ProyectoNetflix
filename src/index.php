@@ -6,9 +6,11 @@ use Phroute\Phroute\RouteCollector;
 
     $router = new RouteCollector();
 
+
     $router -> get('/admin', function () {
-        return 'Estas intentando acceder a la funcion de admin';
+        return include_once "app/Views/backend/index.html";
     });
+
 
     $dispatcher = new Phroute\Phroute\Dispatcher($router->getData());
 
