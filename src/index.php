@@ -7,8 +7,11 @@ use Phroute\Phroute\RouteCollector;
     $router = new RouteCollector();
 
 
+    $router -> get('/', function () {
+        return include_once "app/Views/frontend/indexFrontend.php";
+    });
     $router -> get('/admin', function () {
-        return include_once "app/Views/backend/index.html";
+        return include_once "app/Views/admin.index.php";
     });
 
 
