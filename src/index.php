@@ -14,6 +14,12 @@ use Phroute\Phroute\RouteCollector;
         return include_once "app/Views/admin.index.php";
     });
 
+    $router-> get('/obtener-pass', function () {
+        include_once "ejemplos/funciones.php";
+        echo create_pass();
+    });
+
+
 
     $dispatcher = new Phroute\Phroute\Dispatcher($router->getData());
 
