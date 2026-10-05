@@ -19,7 +19,14 @@ use Phroute\Phroute\RouteCollector;
         echo create_pass();
     });
 
-
+    $router-> get('/add-movie', function (){
+       include_once "app/Views/backend/admin.movie.new.php";
+    });
+    $router-> post('/ver-pelicula', function () {
+        // Que hacemos con los datos de la pelicula
+        var_dump($_POST);
+        manageFiles($_FILES);
+    });
 
     $dispatcher = new Phroute\Phroute\Dispatcher($router->getData());
 
