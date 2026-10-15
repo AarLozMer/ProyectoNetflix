@@ -1,12 +1,27 @@
 <?php
     include_once "./vendor/autoload.php";
-
+use Ciclost\Proyecto1\Controllers\UserController;
 use Phroute\Phroute\Exception\HttpRouteNotFoundException;
 use Phroute\Phroute\RouteCollector;
 
+
+
+
     $router = new RouteCollector();
 
+    // Rutas de usuario
+    $router->get('/register', [UserController::class, 'create']);
+    $router->get('/user/{id}/edit', [UserController::class, 'edit']);
+    $router->get('/user', [UserController::class, 'index']);
+    $router->get('/user/{id}', [UserController::class, 'show']);
+    $router->post('/user', [UserController::class, 'store']);
+    $router->put('/user/{id}', [UserController::class, 'update']);
+    $router->delete('/user/{id}', [UserController::class, 'destroy']);
 
+
+
+
+    // Rutas de ejemplo
     $router -> get('/', function () {
         return include_once "app/Views/frontend/indexFrontend.php";
     });

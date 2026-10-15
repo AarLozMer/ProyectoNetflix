@@ -12,11 +12,14 @@ interface ControllerInterface
 
     // Crear usuario
     public function create();
+    public function store();
 
     // Modificar usuario
     public function update(int $id);
 
+    public function edit(int $id);
+
     // Borrar Usuario
-    public function delete(int $id);
+    public function destroy(int $id);
 
 }

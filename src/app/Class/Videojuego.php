@@ -2,7 +2,7 @@
 
 namespace Ciclost\Proyecto1\Class;
 
-use Ciclost\Proyecto1\Class\Content;
+use Ciclost\Proyecto1\Enums\PlatformType;
 use Ramsey\Uuid\Uuid;
 
 class Videojuego extends Content

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ciclost\Proyecto1\Class;
+namespace Ciclost\Proyecto1\Enums;
 
 enum PlatformType
 {
