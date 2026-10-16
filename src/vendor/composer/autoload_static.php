@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit09d2de3eaf5e0282acd6260445b86189
+class ComposerStaticInitd229315b1eab3715e9c6806f54de8a6d
 {
     public static $files = array (
         'e39a8b23c42d4e1452234d762b03835a' => __DIR__ . '/..' . '/ramsey/uuid/src/functions.php',
@@ -60,9 +60,9 @@ class ComposerStaticInit09d2de3eaf5e0282acd6260445b86189
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit09d2de3eaf5e0282acd6260445b86189::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit09d2de3eaf5e0282acd6260445b86189::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit09d2de3eaf5e0282acd6260445b86189::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd229315b1eab3715e9c6806f54de8a6d::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd229315b1eab3715e9c6806f54de8a6d::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd229315b1eab3715e9c6806f54de8a6d::$classMap;
 
         }, null, ClassLoader::class);
     }

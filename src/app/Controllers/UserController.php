@@ -3,13 +3,21 @@
 namespace Ciclost\Proyecto1\Controllers;
 
 use Ciclost\Proyecto1\Interfaces\ControllerInterface;
+use Ciclost\Proyecto1\Models\UserModel;
 
 class UserController implements ControllerInterface
 {
 
     public function index()
     {
-        return "Pagina para ver todos los usuarios";
+        /* Necesitamos preguntarle al modelo y que me de un array con
+           Los objetos que representen todos los usuarios que hay en la BD
+        */
+
+        $usuarios=UserModel::getUsers();
+
+        // Tengo que crear una vista donde se muestre una tabla con todos los usuarios
+        
     }
 
     public function show(int $id)

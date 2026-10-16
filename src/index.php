@@ -1,8 +1,9 @@
 <?php
     include_once "./vendor/autoload.php";
 use Ciclost\Proyecto1\Controllers\UserController;
-use Phroute\Phroute\Exception\HttpRouteNotFoundException;
 use Phroute\Phroute\RouteCollector;
+use Phroute\Phroute\Exception\HttpRouteNotFoundException;
+
 
 
 
