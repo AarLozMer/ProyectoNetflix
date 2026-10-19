@@ -15,9 +15,10 @@ class UserController implements ControllerInterface
         */
 
         $usuarios=UserModel::getUsers();
+        var_dump($usuarios);
 
         // Tengo que crear una vista donde se muestre una tabla con todos los usuarios
-        
+        include_once "app/Views/backend/admin.users.index.php";
     }
 
     public function show(int $id)

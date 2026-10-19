@@ -2,6 +2,7 @@
 
 namespace Ciclost\Proyecto1\Models;
 
+use Ciclost\Proyecto1\Class\User;
 use PDO;
 use PDOException;
 class UserModel
@@ -21,11 +22,14 @@ class UserModel
         $stmt = $conexion->prepare($sql);
 
         $stmt->execute();
-        $resultado=$stmt->fetchAll();
+        $resultado=$stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        var_dump($resultado);
-
-        return [];
+        /*
+         * Ejemplos de salida de un usuario
+            echo "El nombre del usuario es: ".$resultado[0]['name'];
+            echo "\nEl telefono del usuario es:".$resultado[0]['phone'];
+        */
+        return User::createMultipleUsersFromArray($resultado);
     }
 
 
