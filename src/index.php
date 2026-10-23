@@ -1,11 +1,14 @@
 <?php
     include_once "./vendor/autoload.php";
 use Ciclost\Proyecto1\Controllers\UserController;
+use Dotenv\Dotenv;
 use Phroute\Phroute\RouteCollector;
 use Phroute\Phroute\Exception\HttpRouteNotFoundException;
 
 
-
+    // Herramienta para cargar las variables de entorno
+    $dotenv = Dotenv::createImmutable(__DIR__);
+    $dotenv->load();
 
 
     $router = new RouteCollector();

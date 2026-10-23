@@ -32,26 +32,28 @@ class UserController implements ControllerInterface
 
     public function store()
     {
-        // Recibir los datos que me llegan por la función POST
-        var_dump($_POST);
 
         // Validar los datos que me han llegado
-        try{
-            v::key('name', v::stringType())->
-            key('address', v::stringType(), false)->
-            key('phone', v::stringType()->length(9, 9, ), false)->
-            key('birthdate', v::date('Y-m-d'), false)->
-            key('password', v::stringType()->length(3, 25))->
-            key('email', v::email())->assert($_POST);
-        } catch (NestedValidationException $e) {
-            $errores = $e->getMessages();
+        $validacion= User::validateUserCreation($_POST);
 
-            foreach ($errores as $error) {
+        if ($validacion===true) {
+            // El usuario ha sido validado correctamente
+            $usuario = User::createFromArray($_POST);
+
+            // Enviar al modelo la instancia del objeto que debe guardar en la BD
+            if (!UserModel::saveUser($usuario)){
+                return "Ha ocurrido un error de almacenamiento";
+            } else {
+                return "Se ha guardado";
+            }
+        } else {
+            // Ha habido errores de validacion
+            foreach ($validacion as $error) {
                 echo $error;
             }
         }
-    $usuario = User::createFromArray($_POST);
-    var_dump($usuario);
+
+
 
     }
 
@@ -74,6 +76,24 @@ class UserController implements ControllerInterface
 
     public function destroy(int $id)
     {
-        return "Borrar usuario $id";
+        if (UserModel::deleteUser($id)) {
+            // Si se ha borrado correctamente
+            http_response_code(200);
+            header('Content-Type: application/json');
+            return json_encode([
+                "error"=>false,
+                "message"=>"Usuario eliminado correctamente",
+                "code"=>200
+            ]);
+        } else {
+           // Si ha ocurrido algún fallo
+            http_response_code(404);
+            header('Content-Type: application/json');
+            return json_encode([
+                "error"=>true,
+                "message"=>"No se ha podido eliminar el usuario",
+                "code"=>404
+            ]);
+        }
     }
 }

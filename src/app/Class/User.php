@@ -2,6 +2,10 @@
 
 namespace Ciclost\Proyecto1\Class;
 
+use Ciclost\Proyecto1\Models\UserModel;
+use Respect\Validation\Exceptions\NestedValidationException;
+use Respect\Validation\Validator as v;
+
 class User implements \JsonSerializable
 {
     // Propiedades
@@ -114,8 +118,14 @@ class User implements \JsonSerializable
         $usuario = new User();
 
         if (isset($userData['id'])) {
-            // Si el usuario se está registrando
+            // Si el usuario se está leyendo de la BD
             $usuario->setId($userData['id']);
+            $usuario->setPassword($userData['password']);
+        } else {
+            // Estoy intentando crear un usuario nuevo
+            // Tengo que cifrar la contraseña antes de guardarla
+            $password_cifrado= password_hash($userData['password'], PASSWORD_DEFAULT);
+            $usuario->setPassword($password_cifrado);
         }
 
 
@@ -124,7 +134,7 @@ class User implements \JsonSerializable
 
         $usuario->setName($userData['name']);
         $usuario->setAddress($userData['address']);
-        $usuario->setPassword($userData['password']);
+
 
         // Propiedades que pueden NO insertarse
         $usuario->setPhone($userData['phone'] ?? '');
@@ -147,5 +157,22 @@ class User implements \JsonSerializable
             $usuarios[]=User::createFromArray($datosUsuario);
         }
         return $usuarios;
+    }
+
+
+    public static function validateUserCreation(array $userData):array|true{
+        try{
+            v::key('name', v::stringType())->
+            key('address', v::stringType(), false)->
+            key('phone', v::stringType()->length(9, 9, ), false)->
+            key('birthdate', v::date('Y-m-d'), false)->
+            key('password', v::stringType()->length(3, 25))->
+            key('email', v::email())->assert($userData);
+        } catch (NestedValidationException $e) {
+            return $e->getMessages();
+
+
+        }
+        return true;
     }
 }
